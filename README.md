@@ -1,47 +1,81 @@
-# Emotion Detector 🤖
+# AI Assistant 🤖
 
-This is a simple Python-based emotion detection app that uses a local language model (via Ollama) to identify the emotions in a given sentence.
+A Python-based AI assistant that uses Ollama's local language models to provide intelligent responses through both voice and text interfaces.
 
 ## 💻 Features
-- Local LLM-powered emotion analysis
-- No internet/API required (runs via Ollama)
-- User-friendly CLI interface
+- **Voice Interaction**: Speak to your assistant using voice commands
+- **Text Interaction**: Type your queries directly
+- **Local LLM Integration**: Powered by Ollama (llama3.2:latest)
+- **Text-to-Speech**: Assistant responds with voice output
+- **GUI Interface**: User-friendly graphical interface option
+- **No Internet Required**: Runs completely offline using local models
 
 ## 🚀 How to Run
 
 1. Clone the repo:
-
-git clone https://github.com/SanjilDsilva/emotion-detector.git
-cd emotion-detector
+```bash
+git clone https://github.com/SanjilDsilva/ai-assistant.git
+cd ai-assistant
+```
 
 2. Set up the virtual environment:
-
+```bash
 python -m venv venv
-.\venv\Scripts\activate
+.\venv\Scripts\activate  # Windows
+# or
+source venv/bin/activate  # Linux/Mac
+```
 
 3. Install dependencies:
-
+```bash
 pip install -r requirements.txt
+```
 
-4. Start Ollama (if not already running):
+4. Start Ollama server (if not already running):
+```bash
+ollama serve
+```
 
-ollama run llama3
+5. Run the assistant:
+```bash
+# CLI version (voice/text)
+python assistant.py
 
-5. Run the app:
+# GUI version
+python gui.py
+```
 
-python emotion_detector.py
+## 🎤 Usage
 
+### CLI Mode
+When you run `assistant.py`, you'll be prompted to choose:
+- **Voice mode**: Speak your commands (requires microphone)
+- **Text mode**: Type your queries
 
-## ✍️ Example Input
+### Commands
+- Say or type your questions/commands
+- Say "exit", "quit", or "bye" to end the session
 
-I miss my friend a lot today.
-Detected emotions: Sadness
-
+## ✍️ Example Interaction
+```
+Choose interaction mode (voice/text): text
+You: What's the weather like today?
+Assistant: I'm a local AI assistant without internet access, so I can't check current weather. However, I can help you with many other tasks!
+```
 
 ## 🛠 Built With
-- Python
-- Ollama
-- Llama3
+- **Python** - Core programming language
+- **Ollama** - Local LLM server
+- **Llama3.2** - Language model
+- **SpeechRecognition** - Voice input processing
+- **pyttsx3** - Text-to-speech synthesis
+- **CustomTkinter** - Modern GUI framework
+
+## 📋 Requirements
+- Python 3.7+
+- Ollama installed and running
+- Microphone (for voice mode)
+- Speakers/headphones (for voice output)
 
 ## 📄 License
 MIT License
